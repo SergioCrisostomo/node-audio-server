@@ -8,8 +8,8 @@ const mp4ToSegmentedMp4 = (inputPath, options) => {
   const segmentIndex = segmentTime !== Infinity ? `%0${digitsInName}d` : "000";
   const outputFileName = `${inputBasename}_${segmentIndex}.mp4`;
 
-  // Each chunk is written as a self-contained fragmented MP4 (init + 10s
-  // fragments, timestamps from 0), ready for MSE. This replaces the MP4Box step.
+  // Each chunk is written as a self-contained fragmented MP4 (init + fragments
+  // of at most 10 s, timestamps from 0), ready for MSE. This replaces the MP4Box step.
   const fragmentFlags = "+empty_moov+default_base_moof+frag_keyframe";
   const fragmentDuration = "10000000"; // microseconds
   const args = [
